@@ -1,0 +1,55 @@
+{
+  "name": "Playwright MCP Test Configuration",
+  "description": "Test configuration for Playwright MCP integration",
+  "server": {
+    "name": "playwright",
+    "command": "npx",
+    "args": [
+      "@playwright/mcp",
+      "--browser", "chromium",
+      "--headless",
+      "--output-dir", "/Users/oguzkaganilhan/Desktop/to-do-project/.claude/mcp/output",
+      "--save-trace",
+      "--save-session"
+    ],
+    "env": {
+      "PLAYWRIGHT_BROWSERS_PATH": "/Users/oguzkaganilhan/.cache/ms-playwright"
+    }
+  },
+  "testScenarios": [
+    {
+      "name": "Basic Navigation Test",
+      "description": "Test basic web navigation functionality",
+      "url": "https://example.com",
+      "actions": [
+        "navigate to page",
+        "take screenshot", 
+        "get page title",
+        "verify page loaded"
+      ]
+    },
+    {
+      "name": "To-Do App Testing",
+      "description": "Test scenarios for to-do application",
+      "url": "http://localhost:3000",
+      "actions": [
+        "create new task",
+        "mark task complete",
+        "delete task",
+        "filter tasks"
+      ]
+    }
+  ],
+  "capabilities": {
+    "vision": true,
+    "pdf": false,
+    "screenshots": true,
+    "tracing": true
+  },
+  "browserSettings": {
+    "viewport": "1280,720",
+    "userAgent": "Playwright MCP Test Agent",
+    "ignoreHTTPSErrors": true,
+    "isolated": true
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Ekip Workflow Diagramı</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .legend {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .legend h3 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        .legend-item {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .start { background: #e1f5fe; color: #01579b; }
+        .tech-lead { background: #fff3e0; color: #e65100; }
+        .qa { background: #f3e5f5; color: #4a148c; }
+        .release { background: #e8f5e8; color: #1b5e20; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍎 iOS Uygulama Geliştirme Ekibi Workflow</h1>
+        
+        <div class="mermaid">
+            flowchart TD
+                A[Feature Request] --> B{Feature Type?}
+                
+                B -->|iOS UI/UX| C[iOS Developer]
+                B -->|Backend API| D[Full-Stack Developer]
+                B -->|Mixed| E[Both Developers]
+                
+                C --> F[iOS Development]
+                D --> G[Backend Development]
+                E --> H[Parallel Development]
+                
+                F --> I[Create Feature Branch]
+                G --> J[Create Feature Branch]
+                H --> K[Create Feature Branches]
+                
+                I --> L[iOS Code Implementation]
+                J --> M[Backend Code Implementation]
+                K --> N[Synchronized Implementation]
+                
+                L --> O[iOS Unit Tests]
+                M --> P[API Tests]
+                N --> Q[Integration Tests]
+                
+                O --> R[Pull Request]
+                P --> S[Pull Request]
+                Q --> T[Pull Requests]
+                
+                R --> U{Tech Lead Review}
+                S --> U
+                T --> U
+                
+                U -->|Approved| V[Merge to Develop]
+                U -->|Changes Needed| W[Return to Developer]
+                
+                W --> C
+                W --> D
+                
+                V --> X[QA Agent Testing]
+                
+                X --> Y{Tests Pass?}
+                
+                Y -->|Pass| Z[Deploy to Staging]
+                Y -->|Fail| AA[Bug Report]
+                
+                AA --> AB[Assign to Developer]
+                AB --> C
+                AB --> D
+                
+                Z --> BB[Staging Tests]
+                BB --> CC{QA Approval?}
+                
+                CC -->|Approved| DD[Tech Lead Final Review]
+                CC -->|Issues Found| AA
+                
+                DD --> EE{Production Ready?}
+                
+                EE -->|Yes| FF[Merge to Main]
+                EE -->|No| AA
+                
+                FF --> GG[Production Deployment]
+                
+                GG --> HH{iOS App?}
+                
+                HH -->|Yes| II[TestFlight Beta]
+                HH -->|Backend Only| JJ[Server Deployment]
+                
+                II --> KK[QA Beta Testing]
+                KK --> LL{Beta Approved?}
+                
+                LL -->|Yes| MM[App Store Submission]
+                LL -->|No| AA
+                
+                MM --> NN[App Store Review]
+                NN --> OO[App Store Release]
+                
+                JJ --> PP[Production Monitoring]
+                OO --> QQ[Post-Release Monitoring]
+                
+                classDef startNode fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+                classDef techLeadNode fill:#fff3e0,stroke:#e65100,stroke-width:2px
+                classDef qaNode fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+                classDef releaseNode fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+                classDef errorNode fill:#ffebee,stroke:#c62828,stroke-width:2px
+                
+                class A startNode
+                class U,DD techLeadNode
+                class X,CC,KK qaNode
+                class MM,OO,QQ releaseNode
+                class AA,AB errorNode
+        </div>
+        
+        <div class="legend">
+            <h3>📋 Renk Kodları</h3>
+            <span class="legend-item start">🔵 Başlangıç Noktaları</span>
+            <span class="legend-item tech-lead">🟠 Tech Lead Kontrol</span>
+            <span class="legend-item qa">🟣 QA Kontrol</span>
+            <span class="legend-item release">🟢 Release Aşamaları</span>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

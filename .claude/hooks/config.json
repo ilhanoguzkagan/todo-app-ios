@@ -1,0 +1,151 @@
+{
+  "notifications": {
+    "enabled": true,
+    "soundEnabled": true,
+    "urgentNotifications": true,
+    "logLevel": "info"
+  },
+  "agents": {
+    "tech-lead": {
+      "enabled": true,
+      "priority": "high",
+      "sounds": {
+        "success": "Hero",
+        "warning": "Ping",
+        "error": "Basso",
+        "info": "Glass"
+      },
+      "notifications": {
+        "pr-review-requested": { "enabled": true, "urgent": true },
+        "deployment-approved": { "enabled": true, "urgent": false },
+        "deployment-blocked": { "enabled": true, "urgent": true },
+        "architecture-review-completed": { "enabled": true, "urgent": false },
+        "conflict-resolved": { "enabled": true, "urgent": false },
+        "release-decision": { "enabled": true, "urgent": true }
+      }
+    },
+    "ios-developer": {
+      "enabled": true,
+      "priority": "medium",
+      "sounds": {
+        "success": "Hero",
+        "warning": "Ping", 
+        "error": "Basso",
+        "info": "Glass"
+      },
+      "notifications": {
+        "testflight-upload-started": { "enabled": true, "urgent": false },
+        "testflight-upload-completed": { "enabled": true, "urgent": false },
+        "testflight-upload-failed": { "enabled": true, "urgent": true },
+        "swiftui-view-generated": { "enabled": true, "urgent": false },
+        "coredata-model-created": { "enabled": true, "urgent": false },
+        "ios-feature-implemented": { "enabled": true, "urgent": false },
+        "build-failed": { "enabled": true, "urgent": true }
+      }
+    },
+    "fullstack-developer": {
+      "enabled": true,
+      "priority": "medium",
+      "sounds": {
+        "success": "Hero",
+        "warning": "Ping",
+        "error": "Basso", 
+        "info": "Glass"
+      },
+      "notifications": {
+        "api-endpoint-created": { "enabled": true, "urgent": false },
+        "database-migration-completed": { "enabled": true, "urgent": false },
+        "migration-failed": { "enabled": true, "urgent": true },
+        "staging-deployment-started": { "enabled": true, "urgent": false },
+        "staging-deployment-completed": { "enabled": true, "urgent": false },
+        "staging-deployment-failed": { "enabled": true, "urgent": true },
+        "auth-system-ready": { "enabled": true, "urgent": false },
+        "load-test-completed": { "enabled": true, "urgent": false }
+      }
+    },
+    "qa-testing": {
+      "enabled": true,
+      "priority": "high",
+      "sounds": {
+        "success": "Hero",
+        "warning": "Ping",
+        "error": "Basso",
+        "info": "Glass"
+      },
+      "notifications": {
+        "test-suite-generated": { "enabled": true, "urgent": false },
+        "regression-test-started": { "enabled": true, "urgent": false },
+        "regression-test-passed": { "enabled": true, "urgent": false },
+        "regression-test-failed": { "enabled": true, "urgent": true },
+        "critical-bug-found": { "enabled": true, "urgent": true },
+        "release-blocked": { "enabled": true, "urgent": true },
+        "security-scan-completed": { "enabled": true, "urgent": false },
+        "performance-benchmark-completed": { "enabled": true, "urgent": false },
+        "testflight-beta-feedback": { "enabled": true, "urgent": false }
+      }
+    },
+    "system": {
+      "enabled": true,
+      "priority": "low",
+      "sounds": {
+        "success": "Pop",
+        "warning": "Ping",
+        "error": "Basso",
+        "info": "Pop"
+      },
+      "notifications": {
+        "command-executed": { "enabled": false, "urgent": false },
+        "agent-activated": { "enabled": true, "urgent": false },
+        "workflow-completed": { "enabled": true, "urgent": false },
+        "error-occurred": { "enabled": true, "urgent": true }
+      }
+    }
+  },
+  "filters": {
+    "quietHours": {
+      "enabled": false,
+      "startTime": "22:00",
+      "endTime": "08:00"
+    },
+    "workingHours": {
+      "enabled": true,
+      "startTime": "09:00", 
+      "endTime": "18:00",
+      "timezone": "local"
+    },
+    "weekendsOnly": false,
+    "minimumInterval": 5
+  },
+  "integrations": {
+    "slack": {
+      "enabled": false,
+      "webhook": "",
+      "channel": "#to-do-project"
+    },
+    "discord": {
+      "enabled": false,
+      "webhook": "",
+      "username": "To-Do Bot"
+    },
+    "email": {
+      "enabled": false,
+      "smtp": {
+        "host": "",
+        "port": 587,
+        "secure": false,
+        "auth": {
+          "user": "",
+          "pass": ""
+        }
+      },
+      "recipients": []
+    }
+  },
+  "logging": {
+    "enabled": true,
+    "logFile": "../logs/notifications.log",
+    "maxLogSize": "10MB",
+    "rotateDaily": true,
+    "keepLogs": 30
+  }
+}

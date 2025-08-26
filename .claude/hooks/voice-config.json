@@ -1,0 +1,95 @@
+{
+  "enabled": true,
+  "voice": "Samantha",
+  "rate": 180,
+  "agentVoices": {
+    "tech-lead": {
+      "voice": "Alex",
+      "rate": 170,
+      "personality": "authoritative"
+    },
+    "ios-developer": {
+      "voice": "Samantha", 
+      "rate": 180,
+      "personality": "enthusiastic"
+    },
+    "fullstack-developer": {
+      "voice": "Daniel",
+      "rate": 175,
+      "personality": "technical"
+    },
+    "qa-testing": {
+      "voice": "Karen",
+      "rate": 175,
+      "personality": "analytical"
+    }
+  },
+  "eventSounds": {
+    "success": {
+      "voice": "default",
+      "rate": 180,
+      "tone": "positive"
+    },
+    "warning": {
+      "voice": "Victoria",
+      "rate": 160,
+      "tone": "cautious"
+    },
+    "error": {
+      "voice": "Victoria",
+      "rate": 150,
+      "tone": "urgent"
+    },
+    "completion": {
+      "voice": "default", 
+      "rate": 180,
+      "tone": "satisfied"
+    }
+  },
+  "phrases": {
+    "taskCompletion": {
+      "tech-lead": [
+        "Technical leadership task completed successfully.",
+        "Architectural decision finalized.",
+        "Code review and approval process complete.",
+        "Team coordination task finished."
+      ],
+      "ios-developer": [
+        "iOS development task completed successfully.",
+        "SwiftUI implementation finished and ready for testing.",
+        "iOS feature development complete.",
+        "TestFlight build process finished."
+      ],
+      "fullstack-developer": [
+        "Backend development task completed successfully.",
+        "API implementation finished and documented.",
+        "Database operation completed successfully.",
+        "Server configuration task complete."
+      ],
+      "qa-testing": [
+        "Quality assurance task completed successfully.",
+        "Testing phase finished with comprehensive results.",
+        "Bug detection and reporting process complete.",
+        "Release validation task finished."
+      ]
+    },
+    "workflowCompletion": [
+      "Workflow completed successfully with all agents participating.",
+      "Multi-agent task execution finished.",
+      "Team coordination workflow complete.",
+      "Project milestone achieved successfully."
+    ]
+  },
+  "filters": {
+    "quietHours": {
+      "enabled": false,
+      "startTime": "22:00",
+      "endTime": "08:00"
+    },
+    "workingHours": {
+      "enabled": true,
+      "enhancedRate": 190
+    },
+    "minimumInterval": 3
+  }
+}
